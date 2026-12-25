@@ -54,7 +54,7 @@
     display:block;width:100%;height:56px;margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font:inherit;box-shadow:none}
   #atime-daf iframe{padding:0}
   #atime-daf textarea{height:104px;resize:vertical}
-  #atime-daf :is(input,textarea,button,summary):focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}
+  #atime-daf :is(input,textarea,button):focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}
   #atime-daf .funds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   #atime-daf .funds label{position:relative;display:grid;place-items:center;height:88px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer}
   #atime-daf .funds img{display:block;width:auto;height:auto;max-width:100%;max-height:var(--h);margin:0}
@@ -64,8 +64,6 @@
   #atime-daf .funds label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
   #atime-daf .check{display:flex;gap:10px;align-items:center;font-weight:400;margin:0}
   #atime-daf input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ink)}
-  #atime-daf summary{width:fit-content;cursor:pointer;font-weight:600;font-size:15px}
-  #atime-daf details>div{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 16px;margin-top:20px}
   #atime-daf button{width:100%;padding:18px 20px;border:0;border-radius:16px;background:var(--ink);color:#fff;font:600 16px/24px InterDisplay,Inter,Arial,sans-serif;cursor:pointer;transition:background-color .3s ease}
   #atime-daf button:hover{background:#363d41}
   #atime-daf button:disabled{opacity:.6;cursor:default}
@@ -78,7 +76,7 @@
   #atime-daf .small{margin:0;font-size:14px;color:var(--text)}
   #atime-daf .trap{position:absolute;left:-9999px}
   @media(max-width:600px){#atime-daf form{border-width:8px;border-radius:28px}#atime-daf .funds{grid-template-columns:1fr 1fr}#atime-daf .funds label{height:76px}
-    #atime-daf .w4,#atime-daf .w3{grid-column:span 6}#atime-daf .w2{grid-column:span 6}#atime-daf details .w2{grid-column:span 3}#atime-daf details .w2:nth-child(2){grid-column:span 6}}`;
+    #atime-daf .w4,#atime-daf .w3{grid-column:span 6}#atime-daf .w2{grid-column:span 6}#atime-daf .w2:has([name=state],[name=zip]){grid-column:span 3}}`;
 
   // Each fund's own logo, beside this file. The height evens out how big they look.
   const logo = { ojc: 42, donorsfund: 32, pledger: 40, matbia: 25 };
@@ -108,14 +106,12 @@
       ${field("last_name", "Last name", 3, 'autocomplete="family-name"')}
       ${field("email", "Email", 3, 'inputmode="email" autocomplete="email"')}
       ${field("phone", "Phone (optional)", 3, 'inputmode="tel" autocomplete="tel"')}
+      ${field("address", "Street address (optional)", 6, 'autocomplete="street-address"')}
+      ${field("city", "City", 2, 'autocomplete="address-level2"')}
+      ${field("state", "State", 2, 'autocomplete="address-level1"')}
+      ${field("zip", "Zip", 2, 'inputmode="numeric" autocomplete="postal-code"')}
       ${field("dedication", "In honor or memory of (optional)", 6)}
       <div class="w6"><label for="daf-note">Note to ATIME (optional)</label><textarea id="daf-note" name="note"></textarea></div>
-      <details class="w6"><summary>Add an address</summary><div>
-        ${field("address", "Street address", 6, 'autocomplete="street-address"')}
-        ${field("city", "City", 2, 'autocomplete="address-level2"')}
-        ${field("state", "State", 2, 'autocomplete="address-level1"')}
-        ${field("zip", "Zip", 2, 'autocomplete="postal-code"')}
-      </div></details>
       <label class="check w6"><input type="checkbox" name="anonymous">Keep my gift anonymous</label>
       <div class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="w6"><button type="submit">Recommend this grant</button></div>
